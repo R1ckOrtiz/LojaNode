@@ -1,0 +1,4 @@
+node_modules/
+data/marketplace.db
+data/marketplace.db-shm
+data/marketplace.db-wal

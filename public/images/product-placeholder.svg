@@ -1,0 +1,19 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0F3FF"/>
+      <stop offset="1" stop-color="#E3E8F8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="210" y1="170" x2="580" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6F38F6"/>
+      <stop offset="1" stop-color="#8E52FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="28" fill="url(#bg)"/>
+  <rect x="152" y="120" width="496" height="360" rx="34" fill="white" fill-opacity="0.84" stroke="#D5DCF6"/>
+  <circle cx="400" cy="286" r="96" fill="url(#accent)"/>
+  <path d="M337 320L377 277L414 313L463 256L507 320H337Z" fill="#EDE6FF"/>
+  <circle cx="349" cy="235" r="22" fill="#EDE6FF"/>
+  <text x="230" y="420" fill="#47527A" font-size="32" font-family="Arial, sans-serif" font-weight="700">Pulse Product</text>
+  <text x="280" y="454" fill="#6E789E" font-size="22" font-family="Arial, sans-serif">Image unavailable</text>
+</svg>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse Market | MVP Marketplace Node.js</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow glow-a"></div>
+    <div class="bg-glow glow-b"></div>
+
+    <div class="utility-bar">
+      <span>Save up to 50% this week</span>
+      <span>Free delivery over R$ 250</span>
+    </div>
+
+    <header class="main-header">
+      <div class="brand">
+        <span class="brand-badge">PM</span>
+        <div>
+          <strong>Pulse Market</strong>
+          <small>Node.js Marketplace MVP</small>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="#bestSellers">Best Sellers</a>
+        <a href="#shopCategories">Categories</a>
+      </nav>
+      <div class="session-chip">
+        <span id="sessionLabel">Visitante</span>
+        <button id="logoutButton" class="ghost hidden" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero-banner">
+        <div class="hero-copy">
+          <span class="tag">Best Prices</span>
+          <h1>Incredible Prices on All Your Favorite Items</h1>
+          <p>Get more for less on selected brands this week.</p>
+          <button type="button">Shop Now</button>
+        </div>
+        <div class="hero-image-wrap">
+          <img
+            src="/assets/images/hero-market.svg"
+            alt="Produto em destaque"
+            onerror="this.onerror=null;this.src='/assets/images/product-placeholder.svg';"
+          />
+        </div>
+      </section>
+
+      <section class="promo-row">
+        <article class="promo-card promo-red">
+          <small>Holiday Deals</small>
+          <h3>Up to 30% off</h3>
+          <p>Selected smartphone brands.</p>
+          <button type="button">Shop</button>
+        </article>
+        <article class="promo-card promo-purple">
+          <small>Just In</small>
+          <h3>Take Your Sound Anywhere</h3>
+          <p>Top mobile headphones.</p>
+          <button type="button">Shop</button>
+        </article>
+      </section>
+
+      <section class="benefits-row">
+        <article><span>📦</span><p>Curbside pickup</p></article>
+        <article><span>🚚</span><p>Free shipping over R$ 250</p></article>
+        <article><span>✅</span><p>Low prices guaranteed</p></article>
+        <article><span>⏰</span><p>Support 24/7</p></article>
+      </section>
+
+      <section id="bestSellers" class="section-card">
+        <div class="section-head">
+          <h2>Best Sellers</h2>
+          <form id="catalogFilters" class="filters">
+            <input
+              id="queryInput"
+              name="q"
+              type="search"
+              placeholder="Search products"
+            />
+            <select id="categoryInput" name="category">
+              <option value="">All categories</option>
+            </select>
+            <select id="sortInput" name="sort">
+              <option value="">Latest</option>
+              <option value="price_asc">Price ↑</option>
+              <option value="price_desc">Price ↓</option>
+              <option value="stock_desc">More stock</option>
+            </select>
+            <button type="submit">Apply</button>
+          </form>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section id="shopCategories" class="section-card">
+        <div class="section-head compact">
+          <h2>Shop by Category</h2>
+        </div>
+        <div id="categoryShowcase" class="category-showcase"></div>
+      </section>
+
+      <section class="workspace">
+        <section id="authSection" class="panel auth-panel">
+          <div class="panel-head">
+            <h3>Conta</h3>
+            <p>Login ou cadastro para comprar e vender.</p>
+          </div>
+
+          <div class="auth-grid">
+            <form id="loginForm" class="card">
+              <h4>Login</h4>
+              <label for="loginEmail">E-mail</label>
+              <input id="loginEmail" name="email" type="email" required />
+              <label for="loginPassword">Senha</label>
+              <input id="loginPassword" name="password" type="password" required />
+              <button type="submit">Entrar</button>
+              <p class="tiny">
+                buyer: <code>buyer@pulse.local</code> / <code>123456</code><br />
+                seller: <code>seller@pulse.local</code> / <code>123456</code>
+              </p>
+            </form>
+
+            <form id="registerForm" class="card">
+              <h4>Criar conta</h4>
+              <label for="registerName">Nome</label>
+              <input id="registerName" name="name" type="text" maxlength="80" required />
+              <label for="registerEmail">E-mail</label>
+              <input id="registerEmail" name="email" type="email" required />
+              <label for="registerPassword">Senha</label>
+              <input
+                id="registerPassword"
+                name="password"
+                type="password"
+                minlength="6"
+                required
+              />
+              <label for="registerRole">Perfil</label>
+              <select id="registerRole" name="role" required>
+                <option value="buyer">Comprador</option>
+                <option value="seller">Vendedor</option>
+              </select>
+              <button type="submit">Criar conta</button>
+            </form>
+          </div>
+        </section>
+
+        <aside id="buyerSection" class="panel buyer-panel hidden">
+          <div class="panel-head">
+            <h3>Meu carrinho</h3>
+            <p>Finalize sua compra com um clique.</p>
+          </div>
+          <div id="cartList" class="stack-list"></div>
+          <div class="cart-footer">
+            <strong id="cartTotal">R$ 0,00</strong>
+            <button id="checkoutButton" type="button">Finalizar pedido</button>
+          </div>
+
+          <div class="panel-head orders">
+            <h3>Meus pedidos</h3>
+          </div>
+          <div id="ordersList" class="stack-list"></div>
+        </aside>
+      </section>
+
+      <section id="sellerSection" class="panel seller-panel hidden">
+        <div class="panel-head">
+          <h3>Painel do vendedor</h3>
+          <p>Gerencie catalogo, estoque e status dos pedidos.</p>
+        </div>
+
+        <form id="productForm" class="seller-form">
+          <input
+            id="productTitle"
+            name="title"
+            type="text"
+            maxlength="100"
+            placeholder="Titulo"
+            required
+          />
+          <input
+            id="productCategory"
+            name="category"
+            type="text"
+            maxlength="50"
+            placeholder="Categoria"
+            required
+          />
+          <input
+            id="productPrice"
+            name="price"
+            type="number"
+            min="0.01"
+            step="0.01"
+            placeholder="Preco"
+            required
+          />
+          <input
+            id="productStock"
+            name="stock"
+            type="number"
+            min="0"
+            step="1"
+            placeholder="Estoque"
+            required
+          />
+          <input
+            id="productImage"
+            name="imageUrl"
+            type="url"
+            maxlength="500"
+            placeholder="URL da imagem (opcional)"
+          />
+          <textarea
+            id="productDescription"
+            name="description"
+            maxlength="500"
+            placeholder="Descricao do produto"
+            required
+          ></textarea>
+          <button type="submit">Publicar produto</button>
+        </form>
+
+        <div class="seller-grid">
+          <div class="card seller-card">
+            <h4>Meus produtos</h4>
+            <div id="sellerProducts" class="stack-list"></div>
+          </div>
+          <div class="card seller-card">
+            <h4>Pedidos recebidos</h4>
+            <div id="sellerOrders" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast">Pronto.</div>
+    <script src="/assets/script.js"></script>
+  </body>
+</html>
